@@ -241,7 +241,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
         <p class="dinner-banner-time" id="dinner-subtitle">Cucina fatta in casa</p>
         <div class="dinner-includes">
           <span id="dinner-item1">🍝 Pasta al sugo fatta in casa</span>
-          <span id="dinner-item2">🥘 Pastel di carne o vegetariano (vegano)</span>
+          <span id="dinner-item2">🥘 Secondo di carne o vegetariano (vegano)</span>
           <span id="dinner-item3">🍮 Dolce fatto in casa</span>
           <span id="dinner-item4">🍷 Acqua e vino inclusi</span>
         </div>
@@ -253,7 +253,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
         <div class="card-emoji">🥘</div>
         <div class="card-body">
           <p class="card-name" id="name-meat">Menù con carne</p>
-          <p class="card-desc" id="desc-meat">Pasta al sugo, pastel di carne, dolce, acqua e vino</p>
+          <p class="card-desc" id="desc-meat">Pasta al sugo, secondo di carne, dolce, acqua e vino</p>
           <span class="card-tag tag-meat" id="tag-meat">Con carne</span>
         </div>
         <div class="card-check"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -263,7 +263,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
         <div class="card-emoji">🌿</div>
         <div class="card-body">
           <p class="card-name" id="name-veg">Menù vegetariano</p>
-          <p class="card-desc" id="desc-veg">Pasta al sugo, pastel vegetariano (vegano), dolce, acqua e vino</p>
+          <p class="card-desc" id="desc-veg">Pasta al sugo, secondo vegetariano (vegano), dolce, acqua e vino</p>
           <span class="card-tag tag-veg" id="tag-veg">Vegetariano · Vegano</span>
         </div>
         <div class="card-check"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -314,12 +314,12 @@ const T = {
     dinnerTitle: '🕡 Cena comunitaria — 18:30',
     dinnerSubtitle: 'Cucina fatta in casa',
     dinnerItem1: '🍝 Pasta al sugo fatta in casa',
-    dinnerItem2: '🥘 Pastel di carne o vegetariano (vegano)',
+    dinnerItem2: '🥘 Secondo di carne o vegetariano (vegano)',
     dinnerItem3: '🍮 Dolce fatto in casa',
     dinnerItem4: '🍷 Acqua e vino inclusi',
     lblMenu: 'Scegli il tuo menù',
-    nameMeat: 'Menù con carne', descMeat: 'Pasta al sugo, pastel di carne, dolce, acqua e vino', tagMeat: 'Con carne',
-    nameVeg: 'Menù vegetariano', descVeg: 'Pasta al sugo, pastel vegetariano (vegano), dolce, acqua e vino', tagVeg: 'Vegetariano · Vegano',
+    nameMeat: 'Menù con carne', descMeat: 'Pasta al sugo, secondo di carne, dolce, acqua e vino', tagMeat: 'Con carne',
+    nameVeg: 'Menù vegetariano', descVeg: 'Pasta al sugo, secondo vegetariano (vegano), dolce, acqua e vino', tagVeg: 'Vegetariano · Vegano',
     lblNoDinner: 'Non ceno stasera',
     lblSubmit: 'Conferma', loading: 'Invio in corso...',
     succTitle: 'Grazie, pellegrino!', succMsg: 'La tua prenotazione è confermata. Ti aspettiamo domani a Casa de Carmen.',
@@ -343,12 +343,12 @@ const T = {
     dinnerTitle: '🕡 Cena comunitaria — 18:30',
     dinnerSubtitle: 'Cocina casera',
     dinnerItem1: '🍝 Pasta con salsa casera',
-    dinnerItem2: '🥘 Pastel de carne o vegetariano (vegano)',
+    dinnerItem2: '🥘 Segundo de carne o vegetariano (vegano)',
     dinnerItem3: '🍮 Postre casero',
     dinnerItem4: '🍷 Agua y vino incluidos',
     lblMenu: 'Elige tu menú',
-    nameMeat: 'Menú con carne', descMeat: 'Pasta, pastel de carne, postre, agua y vino', tagMeat: 'Con carne',
-    nameVeg: 'Menú vegetariano', descVeg: 'Pasta, pastel vegetariano (vegano), postre, agua y vino', tagVeg: 'Vegetariano · Vegano',
+    nameMeat: 'Menú con carne', descMeat: 'Pasta, segundo de carne, postre, agua y vino', tagMeat: 'Con carne',
+    nameVeg: 'Menú vegetariano', descVeg: 'Pasta, segundo vegetariano (vegano), postre, agua y vino', tagVeg: 'Vegetariano · Vegano',
     lblNoDinner: 'No ceno esta noche',
     lblSubmit: 'Confirmar', loading: 'Enviando...',
     succTitle: '¡Gracias, peregrino!', succMsg: 'Tu reserva está confirmada. Te esperamos mañana en Casa de Carmen.',
@@ -372,12 +372,12 @@ const T = {
     dinnerTitle: '🕡 Community dinner — 6:30 PM',
     dinnerSubtitle: 'Home-cooked food',
     dinnerItem1: '🍝 Homemade pasta with tomato sauce',
-    dinnerItem2: '🥘 Meat pie or vegetarian (vegan)',
+    dinnerItem2: '🥘 Meat main course or vegetarian (vegan)',
     dinnerItem3: '🍮 Homemade dessert',
     dinnerItem4: '🍷 Water and wine included',
     lblMenu: 'Choose your menu',
-    nameMeat: 'Meat menu', descMeat: 'Pasta, meat pie, dessert, water and wine', tagMeat: 'With meat',
-    nameVeg: 'Vegetarian menu', descVeg: 'Pasta, vegetarian pie (vegan), dessert, water and wine', tagVeg: 'Vegetarian · Vegan',
+    nameMeat: 'Meat menu', descMeat: 'Pasta, meat main course, dessert, water and wine', tagMeat: 'With meat',
+    nameVeg: 'Vegetarian menu', descVeg: 'Pasta, vegetarian main course (vegan), dessert, water and wine', tagVeg: 'Vegetarian · Vegan',
     lblNoDinner: "I won't join dinner",
     lblSubmit: 'Confirm', loading: 'Sending...',
     succTitle: 'Thank you, pilgrim!', succMsg: 'Your booking is confirmed. See you tomorrow at Casa de Carmen.',
@@ -401,12 +401,12 @@ const T = {
     dinnerTitle: '🕡 Gemeinschaftsessen — 18:30',
     dinnerSubtitle: 'Hausgemachte Küche',
     dinnerItem1: '🍝 Hausgemachte Pasta mit Tomatensoße',
-    dinnerItem2: '🥘 Fleischpastete oder vegetarisch (vegan)',
+    dinnerItem2: '🥘 Fleischgericht oder vegetarisch (vegan)',
     dinnerItem3: '🍮 Hausgemachtes Dessert',
     dinnerItem4: '🍷 Wasser und Wein inklusive',
     lblMenu: 'Wähle dein Menü',
-    nameMeat: 'Menü mit Fleisch', descMeat: 'Pasta, Fleischpastete, Dessert, Wasser und Wein', tagMeat: 'Mit Fleisch',
-    nameVeg: 'Vegetarisches Menü', descVeg: 'Pasta, vegetarische Pastete (vegan), Dessert, Wasser und Wein', tagVeg: 'Vegetarisch · Vegan',
+    nameMeat: 'Menü mit Fleisch', descMeat: 'Pasta, Fleischgericht, Dessert, Wasser und Wein', tagMeat: 'Mit Fleisch',
+    nameVeg: 'Vegetarisches Menü', descVeg: 'Pasta, vegetarisches Hauptgericht (vegan), Dessert, Wasser und Wein', tagVeg: 'Vegetarisch · Vegan',
     lblNoDinner: 'Ich nehme nicht am Abendessen teil',
     lblSubmit: 'Bestätigen', loading: 'Wird gesendet...',
     succTitle: 'Danke, Pilger!', succMsg: 'Deine Buchung ist bestätigt. Wir freuen uns morgen auf dich.',
@@ -429,12 +429,12 @@ const T = {
     dinnerTitle: '🕡 Dîner communautaire — 18:30',
     dinnerSubtitle: 'Cuisine faite maison',
     dinnerItem1: '🍝 Pâtes maison avec sauce tomate',
-    dinnerItem2: '🥘 Tourte à la viande ou végétarienne (vegan)',
+    dinnerItem2: '🥘 Plat de viande ou végétarien (vegan)',
     dinnerItem3: '🍮 Dessert fait maison',
     dinnerItem4: '🍷 Eau et vin inclus',
     lblMenu: 'Choisissez votre menu',
-    nameMeat: 'Menu avec viande', descMeat: 'Pâtes, tourte à la viande, dessert, eau et vin', tagMeat: 'Avec viande',
-    nameVeg: 'Menu végétarien', descVeg: 'Pâtes, tourte végétarienne (vegan), dessert, eau et vin', tagVeg: 'Végétarien · Vegan',
+    nameMeat: 'Menu avec viande', descMeat: 'Pâtes, plat de viande, dessert, eau et vin', tagMeat: 'Avec viande',
+    nameVeg: 'Menu végétarien', descVeg: 'Pâtes, plat végétarien (vegan), dessert, eau et vin', tagVeg: 'Végétarien · Vegan',
     lblNoDinner: 'Je ne dîne pas ce soir',
     lblSubmit: 'Confirmer', loading: 'Envoi en cours...',
     succTitle: 'Merci, pèlerin !', succMsg: 'Votre réservation est confirmée. À bientôt à Casa de Carmen.',
