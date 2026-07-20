@@ -140,8 +140,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
 .tag-veg { background: var(--green-light); color: var(--green); }
 .tag-meat { background: #fdf0ee; color: #a03020; }
 
-.card-price { font-size: 15px; font-weight: 500; color: var(--green); flex-shrink: 0; }
-
 .card-check {
   width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border);
   flex-shrink: 0; display: flex; align-items: center; justify-content: center;
@@ -240,7 +238,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
     <div id="dinner-section">
       <div class="dinner-banner">
         <p class="dinner-banner-title" id="dinner-title">🕡 Cena comunitaria — 18:30</p>
-        <p class="dinner-banner-time" id="dinner-subtitle">Cucina fatta in casa · 17€ carne · 17€ vegetariano</p>
+        <p class="dinner-banner-time" id="dinner-subtitle">Cucina fatta in casa</p>
         <div class="dinner-includes">
           <span id="dinner-item1">🍝 Pasta al sugo fatta in casa</span>
           <span id="dinner-item2">🥘 Pastel di carne o vegetariano (vegano)</span>
@@ -258,7 +256,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
           <p class="card-desc" id="desc-meat">Pasta al sugo, pastel di carne, dolce, acqua e vino</p>
           <span class="card-tag tag-meat" id="tag-meat">Con carne</span>
         </div>
-        <span class="card-price">17€</span>
         <div class="card-check"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
 
@@ -269,7 +266,6 @@ hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
           <p class="card-desc" id="desc-veg">Pasta al sugo, pastel vegetariano (vegano), dolce, acqua e vino</p>
           <span class="card-tag tag-veg" id="tag-veg">Vegetariano · Vegano</span>
         </div>
-        <span class="card-price">17€</span>
         <div class="card-check"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
 
@@ -316,7 +312,7 @@ const T = {
 
 
     dinnerTitle: '🕡 Cena comunitaria — 18:30',
-    dinnerSubtitle: 'Cucina fatta in casa · 17€ carne · 17€ vegetariano',
+    dinnerSubtitle: 'Cucina fatta in casa',
     dinnerItem1: '🍝 Pasta al sugo fatta in casa',
     dinnerItem2: '🥘 Pastel di carne o vegetariano (vegano)',
     dinnerItem3: '🍮 Dolce fatto in casa',
@@ -345,7 +341,7 @@ const T = {
 
 
     dinnerTitle: '🕡 Cena comunitaria — 18:30',
-    dinnerSubtitle: 'Cocina casera · 17€ carne · 17€ vegetariano',
+    dinnerSubtitle: 'Cocina casera',
     dinnerItem1: '🍝 Pasta con salsa casera',
     dinnerItem2: '🥘 Pastel de carne o vegetariano (vegano)',
     dinnerItem3: '🍮 Postre casero',
@@ -374,7 +370,7 @@ const T = {
 
 
     dinnerTitle: '🕡 Community dinner — 6:30 PM',
-    dinnerSubtitle: 'Home-cooked food · €17 meat · €17 vegetarian',
+    dinnerSubtitle: 'Home-cooked food',
     dinnerItem1: '🍝 Homemade pasta with tomato sauce',
     dinnerItem2: '🥘 Meat pie or vegetarian (vegan)',
     dinnerItem3: '🍮 Homemade dessert',
@@ -403,7 +399,7 @@ const T = {
 
 
     dinnerTitle: '🕡 Gemeinschaftsessen — 18:30',
-    dinnerSubtitle: 'Hausgemachte Küche · 17€ Fleisch · 17€ vegetarisch',
+    dinnerSubtitle: 'Hausgemachte Küche',
     dinnerItem1: '🍝 Hausgemachte Pasta mit Tomatensoße',
     dinnerItem2: '🥘 Fleischpastete oder vegetarisch (vegan)',
     dinnerItem3: '🍮 Hausgemachtes Dessert',
@@ -431,7 +427,7 @@ const T = {
     lblArrival: 'Heure d\'arrivée approximative',
     arrivalPlaceholder: '— Choisissez une heure —',
     dinnerTitle: '🕡 Dîner communautaire — 18:30',
-    dinnerSubtitle: 'Cuisine faite maison · 17€ viande · 17€ végétarien',
+    dinnerSubtitle: 'Cuisine faite maison',
     dinnerItem1: '🍝 Pâtes maison avec sauce tomate',
     dinnerItem2: '🥘 Tourte à la viande ou végétarienne (vegan)',
     dinnerItem3: '🍮 Dessert fait maison',
