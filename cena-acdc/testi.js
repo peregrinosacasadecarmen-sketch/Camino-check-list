@@ -143,8 +143,8 @@ window.CENA = {
 /* Parte comune alle due versioni: lingua, invio al foglio, riepilogo. */
 window.CENA.lingua = function () {
   var q = new URLSearchParams(location.search).get('lang');
-  var b = (q || navigator.language || 'it').slice(0, 2).toLowerCase();
-  return CENA.LINGUE.indexOf(b) >= 0 ? b : 'it';
+  var b = (q || navigator.language || 'en').slice(0, 2).toLowerCase();
+  return CENA.LINGUE.indexOf(b) >= 0 ? b : 'en';
 };
 window.CENA.nomeDaLink = function () {
   var q = new URLSearchParams(location.search);
