@@ -2,564 +2,210 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Casa de Carmen — Cena Comunitaria</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef1ea">
+<title>Casa de Carmen · Cena</title>
+<link rel="preload" href="cena-acdc/tavolata.webp" as="image">
+<link rel="stylesheet" href="cena-acdc/base.css">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding: 0 20px calc(24px + env(safe-area-inset-bottom)); }
+.barra { display: flex; justify-content: space-between; align-items: center; min-height: 60px; padding-top: env(safe-area-inset-top); }
+.marchio { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+.indietro { min-height: 44px; padding: 0 4px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muted); }
+.progresso { height: 4px; background: var(--sabbia2); border-radius: 4px; overflow: hidden; margin: 4px 0 6px; }
+.progresso i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .45s var(--ease); }
+.contatore { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-:root {
-  --stone: #f5f0e8;
-  --stone-dark: #e8e0d0;
-  --ink: #2a2118;
-  --ink-soft: #6b5c4a;
-  --green: #3a6b4a;
-  --green-light: #edf4ee;
-  --green-mid: #c8dfc8;
-  --red: #c0392b;
-  --amber: #c07830;
-  --amber-light: #fdf3e7;
-  --border: #d8cfc0;
-  --radius: 14px;
-}
+.passo { display: none; flex: 1; flex-direction: column; padding-top: 22px; }
+.passo.attivo { display: flex; animation: entra .4s var(--ease) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.passo h1, .passo h2 { font-family: var(--serif); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+.passo h2 { font-size: 2.25rem; margin-bottom: 8px; }
+.passo h2 + .campo { margin-top: 18px; }
+.nota { color: var(--muted); margin-bottom: 22px; }
+.spinta { margin-top: auto; padding-top: 24px; }
 
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--stone);
-  color: var(--ink);
-  min-height: 100vh;
-  padding: 2rem 1rem 4rem;
-}
+/* passo 0: benvenuto */
+.foto { margin: 4px -20px 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0 0 28px 28px; }
+@media (min-width: 520px) { .foto { margin: 4px 0 0; border-radius: 20px; } }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.benvenuto h1 { font-size: 2.75rem; margin: 24px 0 10px; }
+.benvenuto .intro { font-size: 1.125rem; }
+.cena-info { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linea); }
+.cena-info b { display: block; font-weight: 700; }
+.cena-info span { color: var(--muted); font-size: .9375rem; }
 
-.page { max-width: 480px; margin: 0 auto; }
-
-.header { text-align: center; padding: 2rem 0 2rem; }
-.header-icon { font-size: 2.8rem; display: block; margin-bottom: 0.75rem; }
-.header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; margin-bottom: 4px; }
-.header .sub { font-size: 0.8rem; color: var(--ink-soft); letter-spacing: 0.12em; text-transform: uppercase; }
-
-.lang-bar { display: flex; gap: 6px; justify-content: center; margin-bottom: 2rem; }
-.lang-btn {
-  padding: 5px 16px; border: 1px solid var(--border); border-radius: 20px;
-  font-size: 0.75rem; font-family: 'DM Sans', sans-serif; font-weight: 500;
-  letter-spacing: 0.05em; cursor: pointer; background: white; color: var(--ink-soft);
-  transition: all 0.15s;
-}
-.lang-btn:hover { border-color: var(--green); color: var(--green); }
-.lang-btn.active { background: var(--green); border-color: var(--green); color: white; }
-
-.section-label {
-  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.75rem;
-}
-
-/* Lunch info banner */
-.lunch-banner {
-  background: var(--amber-light); border: 1px solid #e8c898;
-  border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem;
-  display: flex; gap: 12px; align-items: flex-start;
-}
-.lunch-banner-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
-.lunch-banner-text { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.6; }
-.lunch-banner-text strong { color: var(--amber); display: block; margin-bottom: 2px; font-size: 0.9rem; }
-
-/* Name input */
-.name-input {
-  width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--border);
-  border-radius: var(--radius); font-family: 'DM Sans', sans-serif;
-  font-size: 1rem; background: white; color: var(--ink);
-  margin-bottom: 1.5rem; transition: border-color 0.15s; outline: none;
-}
-.name-input:focus { border-color: var(--green); }
-.name-input::placeholder { color: var(--ink-soft); opacity: 0.6; }
-
-.notes-input {
-  width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--border);
-  border-radius: var(--radius); font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem; background: white; color: var(--ink);
-  margin-bottom: 1.5rem; transition: border-color 0.15s; outline: none;
-  resize: none; line-height: 1.5; min-height: 90px;
-}
-.notes-input:focus { border-color: var(--green); }
-.notes-input::placeholder { color: var(--ink-soft); opacity: 0.6; }
-
-hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
-
-/* Arrival */
-.arrival-select {
-  width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--border);
-  border-radius: var(--radius); font-family: 'DM Sans', sans-serif;
-  font-size: 1rem; background: white; color: var(--ink);
-  margin-bottom: 1.5rem; transition: border-color 0.15s; outline: none;
-  appearance: none; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b5c4a' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 1rem center;
-  padding-right: 2.5rem;
-}
-.arrival-select:focus { border-color: var(--green); }
-
-/* Dinner card */
-.dinner-banner {
-  background: var(--amber-light); border: 1px solid #e8c898;
-  border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: 1rem;
-}
-.dinner-banner-title {
-  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600;
-  color: var(--amber); margin-bottom: 4px;
-}
-.dinner-banner-time { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.75rem; }
-.dinner-includes { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.7; }
-.dinner-includes span { display: block; }
-
-/* Menu cards */
-.card {
-  background: white; border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 1rem 1.25rem; margin-bottom: 0.75rem; cursor: pointer;
-  display: flex; align-items: center; gap: 1rem;
-  transition: border-color 0.15s, transform 0.1s;
-}
-.card:hover { border-color: var(--green); }
-.card:active { transform: scale(0.99); }
-.card.selected { border: 2px solid var(--green); background: var(--green-light); }
-.card.no-dinner { cursor: default; opacity: 0.5; pointer-events: none; }
-
-.card-emoji {
-  width: 46px; height: 46px; border-radius: 10px; background: var(--stone);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.5rem; flex-shrink: 0;
-}
-.card.selected .card-emoji { background: var(--green-mid); }
-
-.card-body { flex: 1; min-width: 0; }
-.card-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
-.card-desc { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.4; }
-.card-tag {
-  display: inline-block; font-size: 0.68rem; font-weight: 500; padding: 2px 8px;
-  border-radius: 20px; margin-top: 4px; letter-spacing: 0.04em;
-}
-.tag-veg { background: var(--green-light); color: var(--green); }
-.tag-meat { background: #fdf0ee; color: #a03020; }
-
-.card-check {
-  width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border);
-  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s;
-}
-.card.selected .card-check { background: var(--green); border-color: var(--green); }
-.card-check svg { display: none; }
-.card.selected .card-check svg { display: block; }
-
-/* No dinner option */
-.no-dinner-btn {
-  width: 100%; padding: 0.9rem; background: white; border: 1px solid var(--border);
-  border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
-  color: var(--ink-soft); cursor: pointer; margin-bottom: 1.5rem; transition: all 0.15s;
-  text-align: center;
-}
-.no-dinner-btn:hover { border-color: var(--border); color: var(--ink); }
-.no-dinner-btn.selected { border: 2px solid var(--ink-soft); color: var(--ink); font-weight: 500; background: var(--stone-dark); }
-
-/* Submit */
-.submit-btn {
-  width: 100%; padding: 1.1rem; background: var(--green); color: white;
-  border: none; border-radius: var(--radius); font-family: 'DM Sans', sans-serif;
-  font-size: 1rem; font-weight: 500; cursor: pointer; transition: background 0.15s;
-}
-.submit-btn:hover:not(:disabled) { background: #2d5438; }
-.submit-btn:disabled { background: var(--stone-dark); color: var(--ink-soft); cursor: not-allowed; }
-
-.error-msg { display: none; color: var(--red); font-size: 0.82rem; text-align: center; margin-top: 0.75rem; }
-.error-msg.visible { display: block; }
-
-.footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: var(--ink-soft); opacity: 0.6; }
-
-/* Success */
-.success-screen { display: none; text-align: center; padding: 3rem 1rem; }
-.success-circle {
-  width: 72px; height: 72px; background: var(--green-light); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 1.5rem; font-size: 1.8rem;
-}
-.success-screen h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.75rem; }
-.success-screen p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.6; max-width: 300px; margin: 0 auto 1.5rem; }
-
-.summary {
-  background: white; border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 1.25rem; text-align: left; max-width: 320px; margin: 0 auto;
-}
-.summary-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 6px 0; border-bottom: 1px solid var(--stone-dark); }
-.summary-row:last-child { border-bottom: none; }
-.summary-key { color: var(--ink-soft); }
-.summary-val { font-weight: 500; }
+.fine { text-align: center; align-items: center; }
+.fine .cerchio { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; margin: 32px auto 20px; animation: pop .5s var(--ease) both; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.fine h2 { font-size: 2.25rem; }
+.fine .riepilogo { width: 100%; margin-top: 20px; text-align: left; }
 </style>
 </head>
 <body>
-<div class="page">
-
-  <div id="form-view">
-
-    <div class="header">
-      <span class="header-icon">🍝</span>
-      <h1>Casa de Carmen</h1>
-      <p class="sub" id="hdr-sub">Cena Comunitaria · 18:30</p>
-    </div>
-
-    <div class="lang-bar">
-      <button class="lang-btn active" onclick="setLang('it',this)">IT</button>
-      <button class="lang-btn" onclick="setLang('es',this)">ES</button>
-      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
-      <button class="lang-btn" onclick="setLang('de',this)">DE</button>
-      <button class="lang-btn" onclick="setLang('fr',this)">FR</button>
-    </div>
-
-    <!-- NAME -->
-    <p class="section-label" id="lbl-name">Il tuo nome</p>
-    <input class="name-input" type="text" id="pilgrim-name" placeholder="Maria García" oninput="checkReady()">
-
-    <hr>
-
-    <!-- ARRIVAL -->
-    <p class="section-label" id="lbl-arrival">Ora di arrivo indicativa</p>
-    <select class="arrival-select" id="arrival-time" onchange="checkReady()">
-      <option value="" id="opt-placeholder">— Seleziona un orario —</option>
-      <option value="14:00">14:00</option>
-      <option value="15:00">15:00</option>
-      <option value="16:00">16:00</option>
-      <option value="17:00">17:00</option>
-      <option value="18:00">18:00</option>
-      <option value="18:30">18:30</option>
-      <option value="20:00">20:00</option>
-      <option value="21:00">21:00</option>
-    </select>
-
-    <hr>
-
-    <!-- DINNER -->
-    <div id="dinner-section">
-      <div class="dinner-banner">
-        <p class="dinner-banner-title" id="dinner-title">🕡 Cena comunitaria — 18:30</p>
-        <p class="dinner-banner-time" id="dinner-subtitle">Cucina fatta in casa</p>
-        <div class="dinner-includes">
-          <span id="dinner-item1">🍝 Pasta al sugo fatta in casa</span>
-          <span id="dinner-item2">🥘 Secondo di carne o vegetariano (vegano)</span>
-          <span id="dinner-item3">🍮 Dolce fatto in casa</span>
-          <span id="dinner-item4">🍷 Acqua e vino inclusi</span>
-        </div>
-      </div>
-
-      <p class="section-label" id="lbl-menu">Scegli il tuo menù</p>
-
-      <div class="card" onclick="selectDinner('meat',this)" id="card-meat">
-        <div class="card-emoji">🥘</div>
-        <div class="card-body">
-          <p class="card-name" id="name-meat">Menù con carne</p>
-          <p class="card-desc" id="desc-meat">Pasta al sugo, secondo di carne, dolce, acqua e vino</p>
-          <span class="card-tag tag-meat" id="tag-meat">Con carne</span>
-        </div>
-        <div class="card-check"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </div>
-
-      <div class="card" onclick="selectDinner('veg',this)" id="card-veg">
-        <div class="card-emoji">🌿</div>
-        <div class="card-body">
-          <p class="card-name" id="name-veg">Menù vegetariano</p>
-          <p class="card-desc" id="desc-veg">Pasta al sugo, secondo vegetariano (vegano), dolce, acqua e vino</p>
-          <span class="card-tag tag-veg" id="tag-veg">Vegetariano · Vegano</span>
-        </div>
-        <div class="card-check"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </div>
-
-      <button class="no-dinner-btn" id="btn-no-dinner" onclick="selectDinner('none',this)">
-        <span id="lbl-no-dinner">Non ceno stasera</span>
-      </button>
-    </div>
-
-    <p class="section-label" id="lbl-notes">Note (allergie, intolleranze, richieste)</p>
-    <textarea class="notes-input" id="pilgrim-notes" placeholder="Es. sono celiaco, allergia alle noci..." rows="3"></textarea>
-
-    <!-- LUNCH INFO BANNER -->
-    <div class="lunch-banner">
-      <div class="lunch-banner-icon">🥖</div>
-      <div class="lunch-banner-text">
-        <strong id="lunch-banner-title">Vuoi pranzare con noi?</strong>
-        <span id="lunch-banner-text">Abbiamo una scelta di panini gourmet — vegano, vegetariano e con carne. Faccelo sapere all'arrivo!</span>
-      </div>
-    </div>
-
-    <button class="submit-btn" id="submit-btn" onclick="handleSubmit()" disabled>
-      <span id="lbl-submit">Conferma</span>
-    </button>
-    <p class="error-msg" id="error-msg">Si è verificato un errore. Riprova o contattaci.</p>
-
-    <p class="footer">Casa de Carmen · Barbadelo, Lugo · Camino Francés</p>
+<div class="app">
+  <div class="barra">
+    <button class="indietro" id="indietro" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-t="indietro"></span></button>
+    <span class="marchio" id="marchio">Casa de Carmen</span>
+    <div class="lingue" id="lingue" role="group" aria-label="Lingua / Language"></div>
+  </div>
+  <div id="testa-passi" hidden>
+    <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+    <p class="contatore" id="contatore" aria-live="polite"></p>
   </div>
 
-  <div class="success-screen" id="success-view">
-    <div class="success-circle">✓</div>
-    <h2 id="succ-title">Grazie, pellegrino!</h2>
-    <p id="succ-msg">La tua prenotazione è confermata. Ti aspettiamo domani a Casa de Carmen.</p>
-    <div class="summary" id="succ-summary"></div>
-  </div>
+  <!-- 0 benvenuto -->
+  <section class="passo benvenuto attivo" data-passo="0">
+    <div class="foto"><img src="cena-acdc/tavolata.webp" alt="" width="1600" height="1200"></div>
+    <h1 data-t="titolo"></h1>
+    <p class="intro" data-t="intro"></p>
+    <div class="cena-info"><b data-t="quando"></b><span data-t="menuRiga"></span></div>
+    <div class="spinta"><button class="invia" data-vai="1" data-t="inizia"></button></div>
+  </section>
 
+  <!-- 1 nome -->
+  <section class="passo" data-passo="1">
+    <h2><label for="nome" data-t="qNome"></label></h2>
+    <input class="campo" id="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80">
+    <div class="spinta"><button class="invia" id="avanti-nome" data-vai="2" data-t="avanti" disabled></button></div>
+  </section>
+
+  <!-- 2 arrivo -->
+  <section class="passo" data-passo="2">
+    <h2 data-t="qArrivo" id="q-arrivo"></h2>
+    <p class="nota" data-t="arrivoNota"></p>
+    <div class="orari" id="orari" role="group" aria-labelledby="q-arrivo"></div>
+  </section>
+
+  <!-- 3 cena -->
+  <section class="passo" data-passo="3">
+    <h2 data-t="qCena" id="q-cena"></h2>
+    <p class="nota" data-t="menuRiga"></p>
+    <div class="menu-scelta" role="group" aria-labelledby="q-cena">
+      <button class="opzione" data-cena="meat" aria-pressed="false"><span><span class="nome" data-t="nameMeat"></span><span class="desc" data-t="descMeat"></span></span><span class="spunta"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="opzione" data-cena="veg" aria-pressed="false"><span><span class="nome" data-t="nameVeg"></span><span class="desc" data-t="descVeg"></span></span><span class="spunta"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="no-cena" data-cena="none" aria-pressed="false" data-t="lblNoDinner"></button>
+    </div>
+  </section>
+
+  <!-- 4 allergie -->
+  <section class="passo" data-passo="4">
+    <h2 data-t="qNote" id="q-note"></h2>
+    <p class="nota" data-t="noteNota"></p>
+    <div class="chips" id="chips" role="group" aria-labelledby="q-note"></div>
+    <textarea class="campo" id="note" rows="3" maxlength="500" style="margin-top:14px" aria-labelledby="q-note"></textarea>
+    <p class="privacy" id="privacy" style="margin-top:10px"></p>
+    <div class="spinta">
+      <button class="invia" id="invia" data-t="lblSubmit"></button>
+      <p class="errore" id="errore" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- fine -->
+  <section class="passo fine" data-passo="5">
+    <div class="cerchio"><svg width="30" height="30" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 data-t="succTitle"></h2>
+    <p class="nota" data-t="succMsg"></p>
+    <dl class="riepilogo" id="riepilogo"></dl>
+  </section>
 </div>
+
+<script src="cena-acdc/testi.js"></script>
 <script>
-const T = {
-  it: {
-    hdrSub: 'Cena Comunitaria · 18:30',
-    lblName: 'Il tuo nome', namePlaceholder: 'Maria García',
-    lblArrival: 'Ora di arrivo indicativa',
-    arrivalPlaceholder: '— Seleziona un orario —',
+(function () {
+  var lang = CENA.lingua(), t = CENA.T[lang];
+  var stato = { passo: 0, arrivo: '', cena: '', chips: [] };
+  var $ = function (s) { return document.querySelector(s); };
+  var nome = $('#nome'), note = $('#note');
+  nome.value = CENA.nomeDaLink();
 
+  // lingue
+  CENA.LINGUE.forEach(function (l) {
+    var b = document.createElement('button'); b.textContent = l.toUpperCase(); b.lang = l;
+    b.addEventListener('click', function () { lang = l; t = CENA.T[l]; applica(); });
+    $('#lingue').appendChild(b);
+  });
+  // orari
+  CENA.ORARI.forEach(function (o) {
+    var b = document.createElement('button'); b.textContent = o; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { stato.arrivo = o; segna('#orari button', b); setTimeout(function () { vai(3); }, 220); });
+    $('#orari').appendChild(b);
+  });
+  // cena
+  document.querySelectorAll('[data-cena]').forEach(function (b) {
+    b.addEventListener('click', function () { stato.cena = b.dataset.cena; segna('[data-cena]', b); setTimeout(function () { vai(4); }, 220); });
+  });
+  document.querySelectorAll('[data-vai]').forEach(function (b) { b.addEventListener('click', function () { vai(+b.dataset.vai); }); });
+  nome.addEventListener('input', function () { $('#avanti-nome').disabled = !nome.value.trim(); });
+  nome.addEventListener('keydown', function (e) { if (e.key === 'Enter' && nome.value.trim()) vai(2); });
+  $('#indietro').addEventListener('click', function () { vai(stato.passo - 1); });
+  $('#invia').addEventListener('click', invia);
 
-    dinnerTitle: '🕡 Cena comunitaria — 18:30',
-    dinnerSubtitle: 'Cucina fatta in casa',
-    dinnerItem1: '🍝 Pasta al sugo fatta in casa',
-    dinnerItem2: '🥘 Secondo di carne o vegetariano (vegano)',
-    dinnerItem3: '🍮 Dolce fatto in casa',
-    dinnerItem4: '🍷 Acqua e vino inclusi',
-    lblMenu: 'Scegli il tuo menù',
-    nameMeat: 'Menù con carne', descMeat: 'Pasta al sugo, secondo di carne, dolce, acqua e vino', tagMeat: 'Con carne',
-    nameVeg: 'Menù vegetariano', descVeg: 'Pasta al sugo, secondo vegetariano (vegano), dolce, acqua e vino', tagVeg: 'Vegetariano · Vegano',
-    lblNoDinner: 'Non ceno stasera',
-    lblSubmit: 'Conferma', loading: 'Invio in corso...',
-    succTitle: 'Grazie, pellegrino!', succMsg: 'La tua prenotazione è confermata. Ti aspettiamo domani a Casa de Carmen.',
-    summNome: 'Nome', summArrivo: 'Arrivo', summCena: 'Cena',
+  function segna(sel, b) { document.querySelectorAll(sel).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
 
-    cenaMeat: 'Menù con carne', cenaVeg: 'Menù vegetariano', cenaNo: 'Non partecipa',
-    lblNotes: 'Note (allergie, intolleranze, richieste)',
-    notesPlaceholder: 'Es. sono celiaco, allergia alle noci...',
-    summNote: 'Note',
-    lunchBannerTitle: 'Vuoi pranzare con noi?',
-    lunchBannerText: 'Abbiamo una scelta di panini gourmet — vegano, vegetariano e con carne. Faccelo sapere all\'arrivo!',
-    errorMsg: 'Si è verificato un errore. Riprova o contattaci.',
-  },
-  es: {
-    hdrSub: 'Cena Comunitaria · 18:30',
-    lblName: 'Tu nombre', namePlaceholder: 'Maria García',
-    lblArrival: 'Hora de llegada aproximada',
-    arrivalPlaceholder: '— Selecciona una hora —',
-
-
-    dinnerTitle: '🕡 Cena comunitaria — 18:30',
-    dinnerSubtitle: 'Cocina casera',
-    dinnerItem1: '🍝 Pasta con salsa casera',
-    dinnerItem2: '🥘 Segundo de carne o vegetariano (vegano)',
-    dinnerItem3: '🍮 Postre casero',
-    dinnerItem4: '🍷 Agua y vino incluidos',
-    lblMenu: 'Elige tu menú',
-    nameMeat: 'Menú con carne', descMeat: 'Pasta, segundo de carne, postre, agua y vino', tagMeat: 'Con carne',
-    nameVeg: 'Menú vegetariano', descVeg: 'Pasta, segundo vegetariano (vegano), postre, agua y vino', tagVeg: 'Vegetariano · Vegano',
-    lblNoDinner: 'No ceno esta noche',
-    lblSubmit: 'Confirmar', loading: 'Enviando...',
-    succTitle: '¡Gracias, peregrino!', succMsg: 'Tu reserva está confirmada. Te esperamos mañana en Casa de Carmen.',
-    summNome: 'Nombre', summArrivo: 'Llegada', summCena: 'Cena',
-
-    cenaMeat: 'Menú con carne', cenaVeg: 'Menú vegetariano', cenaNo: 'No participa',
-    lblNotes: 'Notas (alergias, intolerancias, peticiones)',
-    notesPlaceholder: 'Ej. soy celíaco, alergia a los frutos secos...',
-    summNote: 'Notas',
-    lunchBannerTitle: '¿Queréis comer con nosotros?',
-    lunchBannerText: 'Tenemos una selección de bocadillos gourmet — vegano, vegetariano y con carne. ¡Avisadnos a la llegada!',
-    errorMsg: 'Ha ocurrido un error. Inténtalo de nuevo o contáctanos.',
-  },
-  en: {
-    hdrSub: 'Community Dinner · 6:30 PM',
-    lblName: 'Your name', namePlaceholder: 'Maria García',
-    lblArrival: 'Estimated arrival time',
-    arrivalPlaceholder: '— Select a time —',
-
-
-    dinnerTitle: '🕡 Community dinner — 6:30 PM',
-    dinnerSubtitle: 'Home-cooked food',
-    dinnerItem1: '🍝 Homemade pasta with tomato sauce',
-    dinnerItem2: '🥘 Meat main course or vegetarian (vegan)',
-    dinnerItem3: '🍮 Homemade dessert',
-    dinnerItem4: '🍷 Water and wine included',
-    lblMenu: 'Choose your menu',
-    nameMeat: 'Meat menu', descMeat: 'Pasta, meat main course, dessert, water and wine', tagMeat: 'With meat',
-    nameVeg: 'Vegetarian menu', descVeg: 'Pasta, vegetarian main course (vegan), dessert, water and wine', tagVeg: 'Vegetarian · Vegan',
-    lblNoDinner: "I won't join dinner",
-    lblSubmit: 'Confirm', loading: 'Sending...',
-    succTitle: 'Thank you, pilgrim!', succMsg: 'Your booking is confirmed. See you tomorrow at Casa de Carmen.',
-    summNome: 'Name', summArrivo: 'Arrival', summCena: 'Dinner',
-
-    cenaMeat: 'Meat menu', cenaVeg: 'Vegetarian menu', cenaNo: 'Not joining',
-    lblNotes: 'Notes (allergies, intolerances, requests)',
-    notesPlaceholder: 'E.g. gluten-free, nut allergy...',
-    summNote: 'Notes',
-    lunchBannerTitle: 'Want to have lunch with us?',
-    lunchBannerText: 'We offer a selection of gourmet sandwiches — vegan, vegetarian and with meat. Just let us know when you arrive!',
-    errorMsg: 'Something went wrong. Please try again or contact us.',
-  },
-  de: {
-    hdrSub: 'Gemeinschaftsabendessen · 18:30',
-    lblName: 'Dein Name', namePlaceholder: 'Maria García',
-    lblArrival: 'Ungefähre Ankunftszeit',
-    arrivalPlaceholder: '— Uhrzeit wählen —',
-
-
-    dinnerTitle: '🕡 Gemeinschaftsessen — 18:30',
-    dinnerSubtitle: 'Hausgemachte Küche',
-    dinnerItem1: '🍝 Hausgemachte Pasta mit Tomatensoße',
-    dinnerItem2: '🥘 Fleischgericht oder vegetarisch (vegan)',
-    dinnerItem3: '🍮 Hausgemachtes Dessert',
-    dinnerItem4: '🍷 Wasser und Wein inklusive',
-    lblMenu: 'Wähle dein Menü',
-    nameMeat: 'Menü mit Fleisch', descMeat: 'Pasta, Fleischgericht, Dessert, Wasser und Wein', tagMeat: 'Mit Fleisch',
-    nameVeg: 'Vegetarisches Menü', descVeg: 'Pasta, vegetarisches Hauptgericht (vegan), Dessert, Wasser und Wein', tagVeg: 'Vegetarisch · Vegan',
-    lblNoDinner: 'Ich nehme nicht am Abendessen teil',
-    lblSubmit: 'Bestätigen', loading: 'Wird gesendet...',
-    succTitle: 'Danke, Pilger!', succMsg: 'Deine Buchung ist bestätigt. Wir freuen uns morgen auf dich.',
-    summNome: 'Name', summArrivo: 'Ankunft', summCena: 'Abendessen',
-
-    cenaMeat: 'Menü mit Fleisch', cenaVeg: 'Vegetarisches Menü', cenaNo: 'Nimmt nicht teil',
-    lblNotes: 'Anmerkungen (Allergien, Unverträglichkeiten, Wünsche)',
-    notesPlaceholder: 'Z.B. glutenfrei, Nussallergie...',
-    summNote: 'Anmerkungen',
-    lunchBannerTitle: 'Wollt ihr bei uns zu Mittag essen?',
-    lunchBannerText: 'Wir haben eine Auswahl an Gourmet-Sandwiches — vegan, vegetarisch und mit Fleisch. Sagt uns einfach Bescheid, wenn ihr ankommt!',
-    errorMsg: 'Ein Fehler ist aufgetreten. Bitte versuche es erneut.',
+  function vai(n) {
+    if (n === 2 && !nome.value.trim()) n = 1;
+    stato.passo = n;
+    document.querySelectorAll('.passo').forEach(function (s) { s.classList.toggle('attivo', +s.dataset.passo === n); });
+    var inPasso = n >= 1 && n <= 4;
+    $('#testa-passi').hidden = !inPasso;
+    $('#indietro').hidden = !inPasso;
+    $('#marchio').hidden = inPasso;
+    $('#barra').style.width = (n / 4 * 100) + '%';
+    $('#contatore').textContent = inPasso ? t.passo.replace('{n}', n) : '';
+    window.scrollTo(0, 0);
+    if (n === 1) setTimeout(function () { nome.focus(); }, 50);
   }
-  ,
-  fr: {
-    hdrSub: 'Dîner Communautaire · 18:30',
-    lblName: 'Votre nom', namePlaceholder: 'Maria García',
-    lblArrival: 'Heure d\'arrivée approximative',
-    arrivalPlaceholder: '— Choisissez une heure —',
-    dinnerTitle: '🕡 Dîner communautaire — 18:30',
-    dinnerSubtitle: 'Cuisine faite maison',
-    dinnerItem1: '🍝 Pâtes maison avec sauce tomate',
-    dinnerItem2: '🥘 Plat de viande ou végétarien (vegan)',
-    dinnerItem3: '🍮 Dessert fait maison',
-    dinnerItem4: '🍷 Eau et vin inclus',
-    lblMenu: 'Choisissez votre menu',
-    nameMeat: 'Menu avec viande', descMeat: 'Pâtes, plat de viande, dessert, eau et vin', tagMeat: 'Avec viande',
-    nameVeg: 'Menu végétarien', descVeg: 'Pâtes, plat végétarien (vegan), dessert, eau et vin', tagVeg: 'Végétarien · Vegan',
-    lblNoDinner: 'Je ne dîne pas ce soir',
-    lblSubmit: 'Confirmer', loading: 'Envoi en cours...',
-    succTitle: 'Merci, pèlerin !', succMsg: 'Votre réservation est confirmée. À bientôt à Casa de Carmen.',
-    summNome: 'Nom', summArrivo: 'Arrivée', summCena: 'Dîner',
-    cenaMeat: 'Menu avec viande', cenaVeg: 'Menu végétarien', cenaNo: 'Ne participe pas',
-    lblNotes: 'Remarques (allergies, intolérances, demandes)',
-    notesPlaceholder: 'Ex. sans gluten, allergie aux noix...',
-    summNote: 'Remarques',
-    lunchBannerTitle: 'Vous voulez déjeuner avec nous ?',
-    lunchBannerText: 'Nous proposons une sélection de sandwichs gourmets — vegan, végétarien et avec viande. Dites-le nous à votre arrivée !',
-    errorMsg: 'Une erreur est survenue. Réessayez ou contactez-nous.',
-  }
-};
 
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyBS2u1rK_CyUUnqT05JRfD6z9GDhXWiE6iNHCogy04cw0macgmawTjQIDa6FUahBdkTQ/exec';
-  
-let lang = 'it';
-let dinner = null;
-
-function applyLang() {
-  const t = T[lang];
-  document.getElementById('hdr-sub').textContent = t.hdrSub;
-  document.getElementById('lbl-name').textContent = t.lblName;
-  document.getElementById('pilgrim-name').placeholder = t.namePlaceholder;
-  document.getElementById('lbl-arrival').textContent = t.lblArrival;
-  document.getElementById('opt-placeholder').textContent = t.arrivalPlaceholder;
-  document.getElementById('dinner-title').textContent = t.dinnerTitle;
-  document.getElementById('dinner-subtitle').textContent = t.dinnerSubtitle;
-  document.getElementById('dinner-item1').textContent = t.dinnerItem1;
-  document.getElementById('dinner-item2').textContent = t.dinnerItem2;
-  document.getElementById('dinner-item3').textContent = t.dinnerItem3;
-  document.getElementById('dinner-item4').textContent = t.dinnerItem4;
-  document.getElementById('lbl-menu').textContent = t.lblMenu;
-  document.getElementById('name-meat').textContent = t.nameMeat;
-  document.getElementById('desc-meat').textContent = t.descMeat;
-  document.getElementById('tag-meat').textContent = t.tagMeat;
-  document.getElementById('name-veg').textContent = t.nameVeg;
-  document.getElementById('desc-veg').textContent = t.descVeg;
-  document.getElementById('tag-veg').textContent = t.tagVeg;
-  document.getElementById('lbl-no-dinner').textContent = t.lblNoDinner;
-  document.getElementById('lbl-submit').textContent = t.lblSubmit;
-  document.getElementById('error-msg').textContent = t.errorMsg;
-  document.getElementById('lunch-banner-title').textContent = t.lunchBannerTitle;
-  document.getElementById('lunch-banner-text').textContent = t.lunchBannerText;
-  document.getElementById('lbl-notes').textContent = t.lblNotes;
-  document.getElementById('pilgrim-notes').placeholder = t.notesPlaceholder;
-}
-
-function setLang(l, btn) {
-  lang = l;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  applyLang();
-}
-
-
-
-function selectDinner(d) {
-  dinner = d;
-  ['meat','veg'].forEach(id => document.getElementById('card-'+id).classList.remove('selected'));
-  document.getElementById('btn-no-dinner').classList.remove('selected');
-  if (d === 'none') {
-    document.getElementById('btn-no-dinner').classList.add('selected');
-  } else {
-    document.getElementById('card-'+d).classList.add('selected');
-  }
-  checkReady();
-}
-
-function checkReady() {
-  const name = document.getElementById('pilgrim-name').value.trim();
-  const time = document.getElementById('arrival-time').value;
-  document.getElementById('submit-btn').disabled = !(name && time && dinner);
-}
-
-async function handleSubmit() {
-  const t = T[lang];
-  const name = document.getElementById('pilgrim-name').value.trim();
-  const arrivalTime = document.getElementById('arrival-time').value;
-  if (!name || !arrivalTime || !dinner) return;
-
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = true;
-  document.getElementById('lbl-submit').textContent = t.loading;
-  document.getElementById('error-msg').classList.remove('visible');
-
-  const arrivoText = arrivalTime;
-  const cenaText = dinner === 'meat' ? t.cenaMeat : dinner === 'veg' ? t.cenaVeg : t.cenaNo;
-
-  try {
-    const notes = document.getElementById('pilgrim-notes').value.trim();
-    const params = new URLSearchParams({
-      nome: name,
-      arrivo: arrivoText,
-      cena: cenaText,
-      note: notes || '-',
-      lingua: lang.toUpperCase()
+  function chips() {
+    var box = $('#chips'); box.textContent = '';
+    t.chip.forEach(function (c, i) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-pressed', stato.chips.indexOf(i) >= 0 ? 'true' : 'false');
+      b.innerHTML = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      b.appendChild(document.createTextNode(c));
+      b.addEventListener('click', function () {
+        var k = stato.chips.indexOf(i);
+        if (k >= 0) stato.chips.splice(k, 1); else stato.chips.push(i);
+        b.setAttribute('aria-pressed', k >= 0 ? 'false' : 'true');
+      });
+      box.appendChild(b);
     });
-    await fetch(SCRIPT_URL + '?' + params.toString(), { method: 'GET', mode: 'no-cors' });
-
-    document.getElementById('form-view').style.display = 'none';
-    document.getElementById('success-view').style.display = 'block';
-    document.getElementById('succ-title').textContent = t.succTitle;
-    document.getElementById('succ-msg').textContent = t.succMsg;
-
-    document.getElementById('succ-summary').innerHTML = `
-      <div class="summary-row"><span class="summary-key">${t.summNome}</span><span class="summary-val">${name}</span></div>
-      <div class="summary-row"><span class="summary-key">${t.summArrivo}</span><span class="summary-val" style="color:var(--green)">${arrivoText}</span></div>
-      <div class="summary-row"><span class="summary-key">${t.summCena}</span><span class="summary-val">${cenaText}</span></div>
-      ${notes ? `<div class="summary-row"><span class="summary-key">${t.summNote}</span><span class="summary-val" style="font-weight:400;color:var(--ink-soft)">${notes}</span></div>` : ''}
-    `;
-  } catch(e) {
-    btn.disabled = false;
-    document.getElementById('lbl-submit').textContent = t.lblSubmit;
-    document.getElementById('error-msg').classList.add('visible');
   }
-}
 
-// Init — detect browser language
-const bl = (navigator.language || 'it').slice(0,2).toLowerCase();
-lang = ['it','es','en','de','fr'].includes(bl) ? bl : 'it';
-document.querySelectorAll('.lang-btn').forEach(b => {
-  b.classList.toggle('active', b.textContent.toLowerCase() === lang);
-});
-applyLang();
+  function applica() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.dataset.t]; });
+    document.querySelectorAll('#lingue button').forEach(function (b) { b.setAttribute('aria-pressed', b.lang === lang ? 'true' : 'false'); });
+    nome.placeholder = t.namePlaceholder; note.placeholder = t.notesPlaceholder;
+    CENA.privacyHTML($('#privacy'), t, lang);
+    chips();
+    if (stato.passo >= 1 && stato.passo <= 4) $('#contatore').textContent = t.passo.replace('{n}', stato.passo);
+  }
+
+  function invia() {
+    var b = $('#invia'), err = $('#errore');
+    var dati = {
+      nome: nome.value.trim(), arrivo: stato.arrivo, lingua: lang,
+      cena: stato.cena === 'meat' ? t.cenaMeat : stato.cena === 'veg' ? t.cenaVeg : t.cenaNo,
+      note: CENA.componiNote(stato.chips.sort().map(function (i) { return t.chip[i]; }), note.value.trim())
+    };
+    if (!dati.nome) return vai(1);
+    if (!dati.arrivo) return vai(2);
+    if (!stato.cena) return vai(3);
+    b.disabled = true; b.textContent = t.loading; err.classList.remove('vis');
+    CENA.invia(dati).then(function () {
+      CENA.riempiRiepilogo($('#riepilogo'), t, dati);
+      vai(5);
+    }).catch(function () {
+      b.disabled = false; b.textContent = t.lblSubmit; err.textContent = t.errorMsg; err.classList.add('vis');
+    });
+  }
+
+  $('#avanti-nome').disabled = !nome.value.trim();
+  applica();
+})();
 </script>
 </body>
 </html>

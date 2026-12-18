@@ -1,0 +1,77 @@
+/* Stesso mondo del sito albergueacasadecarmen.eu: salvia chiara, verde bosco, Archivo + Cormorant.
+   Font ospitati qui (niente Google Fonts). */
+@font-face { font-family: 'Archivo'; font-weight: 400 800; font-display: swap; src: url(archivo-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Archivo'; font-weight: 400 800; font-display: swap; src: url(archivo-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 300 700; font-display: swap; src: url(cormorant-garamond-normal-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 300 700; font-display: swap; src: url(cormorant-garamond-normal-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  --bg: #eef1ea; --lino: #f6f7f2; --sabbia2: #dfe5da; --linea: #c9d2c3;
+  --fg: #1b2420; --muted: #56615a; --accent: #2f6b3a; --accent-2: #24552d; --accent-tinta: #dcebd9;
+  --miele: #f3e6c8; --miele-bordo: #e2cc98; --miele-testo: #6a4f14;
+  --errore: #9b2c1f;
+  --r: 16px; --r-s: 12px;
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+h1, h2, .nome { font-variant-numeric: lining-nums; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { font-family: var(--sans); font-size: 1rem; line-height: 1.5; color: var(--fg); background: var(--bg); min-height: 100dvh; }
+::selection { background: var(--accent-tinta); color: var(--fg); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+input, textarea { caret-color: var(--accent); font-size: 1.0625rem; } /* ≥16px: niente zoom su iPhone */
+a { color: var(--accent); text-underline-offset: 3px; }
+
+.lingue { display: flex; gap: 2px; }
+.lingue button { min-width: 40px; min-height: 40px; padding: 0 8px; border-radius: 999px; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+.lingue button[aria-pressed="true"] { background: var(--fg); color: var(--lino); }
+
+.campo { width: 100%; padding: 15px 16px; background: #fff; border: 1.5px solid var(--linea); border-radius: var(--r-s); outline: none; transition: border-color .15s, box-shadow .15s; }
+.campo:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-tinta); }
+.campo::placeholder { color: #7a857d; }
+textarea.campo { resize: vertical; min-height: 92px; line-height: 1.45; }
+
+.orari { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.orari button { min-height: 52px; border-radius: var(--r-s); background: #fff; border: 1.5px solid var(--linea); font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .15s, border-color .15s, color .15s, transform .12s var(--ease); }
+.orari button:active { transform: scale(.97); }
+.orari button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.menu-scelta { display: grid; gap: 10px; }
+.opzione { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 18px; background: #fff; border: 1.5px solid var(--linea); border-radius: var(--r); transition: border-color .15s, background .15s, transform .12s var(--ease); }
+.opzione:active { transform: scale(.99); }
+.opzione .nome { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.opzione .desc { display: block; margin-top: 4px; font-size: .9375rem; color: var(--muted); }
+.opzione .spunta { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--linea); display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.opzione .spunta svg { opacity: 0; transition: opacity .15s; }
+.opzione[aria-pressed="true"] { border-color: var(--accent); background: #f7fbf5; }
+.opzione[aria-pressed="true"] .spunta { background: var(--accent); border-color: var(--accent); }
+.opzione[aria-pressed="true"] .spunta svg { opacity: 1; }
+.no-cena { justify-self: center; min-height: 48px; padding: 0 18px; border-radius: 999px; font-weight: 600; color: var(--muted); border: 1.5px dashed var(--linea); }
+.no-cena[aria-pressed="true"] { border-style: solid; border-color: var(--fg); background: var(--fg); color: var(--lino); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; border: 1.5px solid var(--linea); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: background .15s, border-color .15s; }
+.chips button svg { width: 14px; height: 14px; display: none; }
+.chips button[aria-pressed="true"] { background: var(--accent-tinta); border-color: var(--accent); color: var(--accent-2); }
+.chips button[aria-pressed="true"] svg { display: block; }
+
+.privacy { font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+
+.invia { width: 100%; min-height: 56px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 1.0625rem; font-weight: 700; letter-spacing: .01em; transition: background .15s, transform .12s var(--ease), opacity .15s; }
+.invia:hover { background: var(--accent-2); }
+.invia:active { transform: scale(.985); }
+.invia:disabled { background: #a9b5a6; cursor: not-allowed; transform: none; }
+.errore { display: none; margin-top: 10px; font-size: .875rem; color: var(--errore); }
+.errore.vis { display: block; }
+
+
+.riepilogo { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; padding: 18px; background: #fff; border-radius: var(--r); border: 1px solid var(--sabbia2); text-align: left; font-size: .9375rem; }
+.riepilogo dt { color: var(--muted); }
+.riepilogo dd { font-weight: 600; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
